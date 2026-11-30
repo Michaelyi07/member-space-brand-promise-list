@@ -100,7 +100,14 @@
 === 验证记录（真实运行，原始输出）===
 环境：Windows 10（bash），Python 3.13.14（托管环境，含 python-docx 1.2.0 / pymupdf），python-docx 直转管线（四个脚本：md_content_gate.py 内容门禁、build_docx_md.py 排版直转、docx_precheck.py 排版门禁、docx_output_qa.py 产出侧 QA），Word COM 渲染（Microsoft Office 16）。日期 2026-11-30。无数据库、无第三方境外 SDK、无密钥。
 
-脚本获取说明：这四个门禁脚本属于交付方内部排版工具链（自编 python-docx 技能库），不在本仓库交付范围内，**也不是本文档的验收依赖**——交付物是 Markdown 与 Word 文档本身，上面对照表中的每条验收内容都可直接在下方全文与仓库 docs/brand_promise_list.docx 中核对，无需重跑生成脚本。以下命令记录仅证明生成过程真实发生：
+脚本获取说明：四个门禁脚本（md_content_gate.py 内容门禁、build_docx_md.py 排版直转、docx_precheck.py 排版门禁、docx_output_qa.py 产出侧 QA）已随仓库交付于 tools/ 目录，复现命令（仓库根目录执行，依赖 python-docx）：
+
+$ python tools/md_content_gate.py docs/brand_promise_list.md --strip
+$ python tools/build_docx_md.py docs/brand_promise_list.md -o docs/brand_promise_list.docx --date "2026年11月30日 · 品牌对外承诺清单（虚构测试口径）"
+$ python tools/docx_precheck.py docs/brand_promise_list.docx
+$ python tools/docx_output_qa.py docs/brand_promise_list.docx
+
+产物校验不依赖重跑：交付物是 Markdown 与 Word 文档本身，上面对照表中的每条验收内容都可直接在下方全文与仓库 docs/brand_promise_list.docx 中核对。以下命令记录为生成过程真实运行的原始输出：
 
 $ python md_content_gate.py docs/brand_promise_list.md --strip
 内容门禁通过: 无红线词/无噪音/无装饰符。

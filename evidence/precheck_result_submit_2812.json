@@ -1,0 +1,27 @@
+{
+  "ts": "2026-11-30T15:59:07+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution relies on a public GitHub repository link for the Word document deliverable, but the verification section claims the four critical generation scripts are 'not in the repository scope' and 'internal tools'. A user cannot reproduce the exact .docx artifact without these scripts or the source Markdown file from the repo, creating a gap between the 'full text' claim and the reproducibilit"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 4,
+        "blocked_by": [
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}
