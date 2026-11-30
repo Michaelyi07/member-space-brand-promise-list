@@ -1,0 +1,19 @@
+{
+  "ts": "2026-11-30T14:42:25+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": true,
+      "defects": [],
+      "critic": {
+        "passed": true,
+        "score": 9,
+        "blocked_by": [],
+        "reason": "passed adversarial critique"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}
